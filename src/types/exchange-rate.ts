@@ -1,6 +1,6 @@
 export interface ExchangeRateResponse {
-    amount: number;
-    base: string;
-    date: string;
-    rates: Record<string, number>;
+  amount: number;
+  base: string;
+  date: string;
+  rates: Record<string, number>;
 }
