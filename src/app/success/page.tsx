@@ -16,8 +16,7 @@ export default function SuccessPage() {
   const promoCode = useTransferStore((state) => state.promoCode);
   const destination = useTransferStore((state) => state.destination);
   const transactions = useTransferStore((state) => state.transactions);
-  const discount =
-    promoCode === 'HEMAT10' ? 10000 : promoCode === 'FIRSTFREE' ? fee : 0;
+  const discount = promoCode === 'HEMAT10' ? 10000 : promoCode === 'FIRSTFREE' ? fee : 0;
   const totalPaid = Math.max(0, Number(sendAmount) + fee - discount);
   const latestTransaction = transactions[transactions.length - 1];
 

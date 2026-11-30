@@ -74,9 +74,7 @@ export default function ReviewPage() {
   const formattedSendAmount = Number(sendAmount).toLocaleString('id-ID');
   const destinationCurrency = destination?.currency ?? '—';
   const formattedFee = fee.toLocaleString('id-ID');
-  const discount =
-    promoCode === 'HEMAT10' ? 10000 : promoCode === 'FIRSTFREE' ? fee : 0;
-
+  const discount = promoCode === 'HEMAT10' ? 10000 : promoCode === 'FIRSTFREE' ? fee : 0;
   const totalToPay = Math.max(0, Number(sendAmount) + fee - discount);
   const formattedTotalToPay = totalToPay.toLocaleString('id-ID');
 
