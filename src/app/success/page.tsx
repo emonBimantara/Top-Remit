@@ -2,13 +2,6 @@ import ExperienceRating from "@/components/success/experience-rating";
 import { CheckCircle2 } from "lucide-react";
 
 export default function SuccessPage() {
-    const transaction = {
-        reference: "TRX-1795972172920",
-        paid: "Rp48.000",
-        received: "$1.05 SGD",
-        recipient: "Shelmond Eugene Bimantara",
-    };
-
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
             <section className="mx-auto flex max-w-2xl flex-col items-center px-6 pb-16 pt-14 text-center">
@@ -22,7 +15,7 @@ export default function SuccessPage() {
                 </p>
 
                 <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-                    Money's on the way
+                    Money&apos;s on the way
                 </h2>
 
                 <p className="mt-3 text-base text-slate-600">
