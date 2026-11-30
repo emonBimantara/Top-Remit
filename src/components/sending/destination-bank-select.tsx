@@ -26,8 +26,16 @@ const banks = [
     { name: "Citibank Singapore" },
 ];
 
-export default function DestinationBankSelect() {
-    const [destination, setDestination] = useState(banks[0]);
+interface DestinationBankSelectProps {
+    value: string;
+    onChange: (bank: string) => void;
+}
+
+
+export default function DestinationBankSelect({
+    value,
+    onChange,
+}: DestinationBankSelectProps) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -45,7 +53,7 @@ export default function DestinationBankSelect() {
                         className="flex h-12 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 text-sm hover:bg-slate-50"
                     >
                         <span className="flex items-center gap-2">
-                            <span>{destination.name}</span>
+                            <span>{value || "Select a bank"}</span>
                         </span>
 
                         <ChevronsUpDown className="h-4 w-4 text-slate-400" />
@@ -71,7 +79,7 @@ export default function DestinationBankSelect() {
                                         key={bank.name}
                                         value={bank.name}
                                         onSelect={() => {
-                                            setDestination(bank);
+                                            onChange(bank.name);
                                             setOpen(false);
                                         }}
                                     >
@@ -80,7 +88,7 @@ export default function DestinationBankSelect() {
                                         <Check
                                             className={cn(
                                                 "h-4 w-4",
-                                                destination.name === bank.name
+                                                value === bank.name
                                                     ? "opacity-100"
                                                     : "opacity-0"
                                             )}

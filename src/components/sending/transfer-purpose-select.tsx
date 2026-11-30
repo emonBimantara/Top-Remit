@@ -28,8 +28,16 @@ const purposes = [
     { name: "Other" },
 ];
 
-export default function TransferPurposeSelect() {
-    const [purpose, setPurpose] = useState(purposes[0]);
+interface TransferPurposeSelectProps {
+    value: string;
+    onChange: (purpose: string) => void;
+}
+
+
+export default function TransferPurposeSelect({
+    value,
+    onChange,
+}: TransferPurposeSelectProps) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -46,7 +54,7 @@ export default function TransferPurposeSelect() {
                         aria-expanded={open}
                         className="flex h-12 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 text-sm transition-colors hover:border-slate-300 hover:bg-slate-50"
                     >
-                        <span>{purpose.name}</span>
+                        <span>{value || "Select transfer purpose"}</span>
 
                         <ChevronsUpDown className="h-4 w-4 text-slate-400" />
                     </button>
@@ -73,7 +81,7 @@ export default function TransferPurposeSelect() {
                                         key={item.name}
                                         value={item.name}
                                         onSelect={() => {
-                                            setPurpose(item);
+                                            onChange(item.name);
                                             setOpen(false);
                                         }}
                                     >
@@ -84,7 +92,7 @@ export default function TransferPurposeSelect() {
                                         <Check
                                             className={cn(
                                                 "h-4 w-4",
-                                                purpose.name === item.name
+                                                value === item.name
                                                     ? "opacity-100"
                                                     : "opacity-0"
                                             )}
