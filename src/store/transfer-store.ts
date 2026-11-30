@@ -10,6 +10,7 @@ interface TransferStore {
     service: string;
     speed: string;
     fee: number;
+    promoCode: string;
     setDestination: (destination: Country) => void;
     setSendAmount: (amount: string) => void;
     setReceiveAmount: (amount: string) => void;
@@ -17,6 +18,7 @@ interface TransferStore {
     setService: (service: string) => void;
     setSpeed: (speed: string) => void;
     setFee: (fee: number) => void;
+    setPromoCode: (promoCode: string) => void;
 }
 
 export const useTransferStore = create<TransferStore>((set) => ({
@@ -27,6 +29,7 @@ export const useTransferStore = create<TransferStore>((set) => ({
     service: "Bank Transfer",
     speed: "Regular",
     fee: 33000,
+    promoCode: "",
     setDestination: (destination) => set({ destination }),
     setSendAmount: (sendAmount) => set({ sendAmount }),
     setReceiveAmount: (receiveAmount) => set({ receiveAmount }),
@@ -34,4 +37,5 @@ export const useTransferStore = create<TransferStore>((set) => ({
     setService: (service) => set({ service }),
     setSpeed: (speed) => set({ speed }),
     setFee: (fee) => set({ fee }),
+    setPromoCode: (promoCode) => set({ promoCode }),
 }));
