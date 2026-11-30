@@ -3,14 +3,14 @@
 interface AmountFieldProps {
     label: string;
     currency: string;
-    value?: string;
-    onChange?: (value: string) => void;
+    value: string;
+    onChange: (value: string) => void;
 }
 
 export default function AmountField({
     label,
     currency,
-    value = "",
+    value,
     onChange,
 }: AmountFieldProps) {
     return (
@@ -24,7 +24,7 @@ export default function AmountField({
                     inputMode="decimal"
                     placeholder="0"
                     value={value}
-                    onChange={(e) => onChange?.(e.target.value)}
+                    onChange={(e) => onChange(e.target.value)}
                     className="min-w-0 flex-1 text-xl font-black outline-none"
                 />
 

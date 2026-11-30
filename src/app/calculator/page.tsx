@@ -18,6 +18,48 @@ export default function CalculatorPage() {
     };
 
     const [destination, setDestination] = useState<Country>(initialCountry);
+    const [sendAmount, setSendAmount] = useState("");
+    const [receiveAmount, setReceiveAmount] = useState("");
+    const rate = 14163.44;
+
+    function handleSendAmountChange(value: string) {
+        setSendAmount(value);
+
+        if (value.trim() === "") {
+            setSendAmount("");
+            setReceiveAmount("");
+            return;
+        }
+        const numericAmount = Number(value);
+
+        if (!Number.isFinite(numericAmount)) {
+            setReceiveAmount("");
+            return;
+        }
+
+        const calculatedAmount = numericAmount / rate;
+        setReceiveAmount(calculatedAmount.toFixed(2));
+    }
+
+    function handleReceiveAmountChange(value: string) {
+        setReceiveAmount(value);
+
+        if (value.trim() === "") {
+            setSendAmount("");
+            setReceiveAmount("");
+            return;
+        }
+        const numericAmount = Number(value);
+
+        if (!Number.isFinite(numericAmount)) {
+            setSendAmount("");
+            return;
+        }
+
+        const calculatedAmount = numericAmount * rate;
+        setSendAmount(calculatedAmount.toFixed(2));
+    }
+
 
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
@@ -41,16 +83,22 @@ export default function CalculatorPage() {
                     <AmountField
                         label="YOU SEND"
                         currency="IDR"
+                        value={sendAmount}
+                        onChange={handleSendAmountChange}
                     />
 
                     <AmountField
                         label="RECIPIENT RECEIVES"
                         currency={destination.currency}
+                        value={receiveAmount}
+                        onChange={handleReceiveAmountChange}
                     />
 
-                    <p className=" rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                        1 SGD = <strong>14.163,44 IDR</strong>
+
+                    <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
+                        1 {destination.currency} = <strong>{rate.toLocaleString("id-ID")} IDR</strong>
                     </p>
+
 
                     <MethodOption
                         label="Service"
