@@ -9,6 +9,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
     recipientSchema,
+    transferPurposes,
     type RecipientFormValues,
 } from "@/lib/schemas/recipient";
 import { useTransferStore } from "@/store/transfer-store";
@@ -56,6 +57,7 @@ export default function SendingPage() {
 
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
+                    onChange={() => setRecipient(form.getValues())}
                     className="mt-5 mx-auto flex flex-col gap-3 rounded-xl bg-white p-5 shadow-md"
                 >
                     <Controller
@@ -64,7 +66,11 @@ export default function SendingPage() {
                         render={({ field }) => (
                             <DestinationBankSelect
                                 value={field.value}
-                                onChange={field.onChange}
+                                onChange={(value) => {
+                                    field.onChange(value);
+                                    setRecipient({ ...form.getValues(), bank: value });
+                                }}
+
                             />
                         )}
                     />
@@ -117,7 +123,13 @@ export default function SendingPage() {
                         render={({ field }) => (
                             <TransferPurposeSelect
                                 value={field.value}
-                                onChange={field.onChange}
+                                onChange={(value) => {
+                                    field.onChange(value);
+                                    setRecipient({
+                                        ...form.getValues(),
+                                        purpose: value as RecipientFormValues["purpose"],
+                                    });
+                                }}
                             />
                         )}
                     />
