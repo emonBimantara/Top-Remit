@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Country } from "@/components/calculator/destination-country-select";
+import type { Country } from "@/types/country";
 import type { RecipientFormValues } from "@/lib/schemas/recipient";
 
 export interface TransferRecord {

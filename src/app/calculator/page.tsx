@@ -6,10 +6,10 @@ import MethodOption from "@/components/calculator/method-option";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useTransferStore } from "@/store/transfer-store";
+import { useExchangeRate } from "@/hooks/use-exchange-rate";
+import { useEffect } from "react";
 
 export default function CalculatorPage() {
-    const rate = 10000;
-
     const destination = useTransferStore((state) => state.destination);
     const setDestination = useTransferStore((state) => state.setDestination);
     const destinationCurrency = destination?.currency ?? "";
@@ -31,6 +31,22 @@ export default function CalculatorPage() {
 
     const totalToPay = (Number(sendAmount) || 0) + fee;
 
+    const { data: rate, isLoading, error } = useExchangeRate(destinationCurrency);
+
+    useEffect(() => {
+        if (sendAmount.trim() === "") {
+            setReceiveAmount("");
+            return;
+        }
+
+        const amount = Number(sendAmount);
+
+        if (rate && Number.isFinite(amount)) {
+            setReceiveAmount((amount / rate).toFixed(2));
+        }
+    }, [rate, sendAmount, setReceiveAmount]);
+
+
     function handleSendAmountChange(value: string) {
         setSendAmount(value);
 
@@ -47,6 +63,7 @@ export default function CalculatorPage() {
             return;
         }
 
+        if (!rate) return;
 
         const calculatedAmount = numericAmount / rate;
         setReceiveAmount(calculatedAmount.toFixed(2));
@@ -68,6 +85,7 @@ export default function CalculatorPage() {
             return;
         }
 
+        if (!rate) return;
 
         const calculatedAmount = numericAmount * rate;
         setSendAmount(calculatedAmount.toFixed(2));
@@ -125,8 +143,18 @@ export default function CalculatorPage() {
                     />
 
 
-                    <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                        1 {destinationCurrency} = <strong>{rate.toLocaleString("id-ID")} IDR</strong>
+                    <p className={`rounded-xl p-3 text-sm ${error
+                        ? "bg-red-50 text-red-700"
+                        : "bg-emerald-50 text-emerald-900"
+                        }`}
+                    >
+                        {isLoading
+                            ? "Loading exchange rate..."
+                            : error
+                                ? "Could not load exchange rate."
+                                : rate
+                                    ? `1 ${destinationCurrency} = ${rate.toLocaleString("id-ID")} IDR`
+                                    : "Select a destination country"}
                     </p>
 
 

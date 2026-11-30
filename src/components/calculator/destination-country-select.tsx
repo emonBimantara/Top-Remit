@@ -16,26 +16,12 @@ import {
 } from "@/components/ui/command";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const countries: Country[] = [
-    { name: "Singapore", iso2: "SG", currency: "SGD", flag: "🇸🇬" },
-    { name: "Malaysia", iso2: "MY", currency: "MYR", flag: "🇲🇾" },
-    { name: "United States", iso2: "US", currency: "USD", flag: "🇺🇸" },
-    { name: "Japan", iso2: "JP", currency: "JPY", flag: "🇯🇵" },
-    { name: "Australia", iso2: "AU", currency: "AUD", flag: "🇦🇺" },
-    { name: "United Kingdom", iso2: "GB", currency: "GBP", flag: "🇬🇧" },
-];
+import type { Country } from "@/types/country";
+import { useCountries } from "@/hooks/use-countries";
 
 interface DestinationCountrySelectProps {
     value: Country | null;
     onChange: (country: Country) => void
-}
-
-export interface Country {
-    name: string;
-    iso2: string;
-    currency: string;
-    flag: string;
 }
 
 export default function DestinationCountrySelect({
@@ -43,6 +29,8 @@ export default function DestinationCountrySelect({
     onChange
 }: DestinationCountrySelectProps) {
     const [open, setOpen] = useState(false)
+
+    const { data: countries = [], isLoading, error } = useCountries();
 
     return (
         <div className="w-full">
@@ -86,7 +74,9 @@ export default function DestinationCountrySelect({
                         <CommandInput placeholder="Search country..." />
 
                         <CommandList>
-                            <CommandEmpty>No country found</CommandEmpty>
+                            {isLoading && <p className="p-3 text-sm text-slate-500">Loading countries...</p>}
+                            {error && <p className="p-3 text-sm text-red-600">{error.message}</p>}
+
                             <CommandGroup>
                                 {countries.map((country) => (
                                     <CommandItem
