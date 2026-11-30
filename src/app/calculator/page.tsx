@@ -5,22 +5,31 @@ import AmountField from "@/components/calculator/amount-field";
 import MethodOption from "@/components/calculator/method-option";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-
-import { useState } from "react";
-import type { Country } from "@/components/calculator/destination-country-select";
+import { useTransferStore } from "@/store/transfer-store";
 
 export default function CalculatorPage() {
-    const initialCountry: Country = {
-        name: "Singapore",
-        iso2: "SG",
-        currency: "SGD",
-        flag: "🇸🇬",
-    };
+    const rate = 10000;
 
-    const [destination, setDestination] = useState<Country>(initialCountry);
-    const [sendAmount, setSendAmount] = useState("");
-    const [receiveAmount, setReceiveAmount] = useState("");
-    const rate = 14163.44;
+    const destination = useTransferStore((state) => state.destination);
+    const setDestination = useTransferStore((state) => state.setDestination);
+    const destinationCurrency = destination?.currency ?? "";
+
+    const sendAmount = useTransferStore((state) => state.sendAmount);
+    const setSendAmount = useTransferStore((state) => state.setSendAmount);
+
+    const receiveAmount = useTransferStore((state) => state.receiveAmount);
+    const setReceiveAmount = useTransferStore((state) => state.setReceiveAmount);
+
+    const service = useTransferStore((state) => state.service);
+    const setService = useTransferStore((state) => state.setService);
+
+    const speed = useTransferStore((state) => state.speed);
+    const setSpeed = useTransferStore((state) => state.setSpeed);
+
+    const fee = useTransferStore((state) => state.fee);
+    const setFee = useTransferStore((state) => state.setFee);
+
+    const totalToPay = (Number(sendAmount) || 0) + fee;
 
     function handleSendAmountChange(value: string) {
         setSendAmount(value);
@@ -33,9 +42,11 @@ export default function CalculatorPage() {
         const numericAmount = Number(value);
 
         if (!Number.isFinite(numericAmount)) {
+            setSendAmount(value);
             setReceiveAmount("");
             return;
         }
+
 
         const calculatedAmount = numericAmount / rate;
         setReceiveAmount(calculatedAmount.toFixed(2));
@@ -52,14 +63,33 @@ export default function CalculatorPage() {
         const numericAmount = Number(value);
 
         if (!Number.isFinite(numericAmount)) {
+            setReceiveAmount(value);
             setSendAmount("");
             return;
         }
+
 
         const calculatedAmount = numericAmount * rate;
         setSendAmount(calculatedAmount.toFixed(2));
     }
 
+    function getTransferFee(service: string, speed: string) {
+        if (service === "Bank Transfer") {
+            return speed === "Instant" ? 50000 : 33000;
+        }
+
+        return speed === "Instant" ? 25000 : 15000;
+    }
+
+    function handleServiceChange(value: string) {
+        setService(value);
+        setFee(getTransferFee(value, speed));
+    }
+
+    function handleSpeedChange(value: string) {
+        setSpeed(value);
+        setFee(getTransferFee(service, value));
+    }
 
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
@@ -89,37 +119,44 @@ export default function CalculatorPage() {
 
                     <AmountField
                         label="RECIPIENT RECEIVES"
-                        currency={destination.currency}
+                        currency={destinationCurrency}
                         value={receiveAmount}
                         onChange={handleReceiveAmountChange}
                     />
 
 
                     <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                        1 {destination.currency} = <strong>{rate.toLocaleString("id-ID")} IDR</strong>
+                        1 {destinationCurrency} = <strong>{rate.toLocaleString("id-ID")} IDR</strong>
                     </p>
 
 
                     <MethodOption
                         label="Service"
-                        options={["Bank Transfer", "E-Wallet"]} defaultValue={""}
+                        options={["Bank Transfer", "E-Wallet"]}
+                        value={service}
+                        onChange={handleServiceChange}
                     />
 
                     <MethodOption
                         label="Speed"
-                        options={["Regular", "Instant"]} defaultValue={""}
+                        options={["Regular", "Instant"]}
+                        value={speed}
+                        onChange={handleSpeedChange}
                     />
 
                     <hr className="border-slate-300" />
 
                     <div className="flex justify-between">
                         <span className="text-slate-600">Transfer fee</span>
-                        <span>Rp33.000</span>
+                        <span>
+                            Rp{fee.toLocaleString("id-ID")}
+                        </span>
+
                     </div>
 
                     <div className="flex justify-between text-lg font-black">
                         <span>Total to pay</span>
-                        <span>Rp15.000</span>
+                        <span>Rp{totalToPay.toLocaleString("id-ID")}</span>
                     </div>
 
                     <Button asChild className="mt-2 w-full bg-emerald-800 hover:bg-emerald-900 py-5 font-bold text-white">

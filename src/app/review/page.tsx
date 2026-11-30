@@ -1,22 +1,36 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PaymentMethodSelect from "@/components/review/payment-method-select";
 import ContinueConfirmDialog from "@/components/review/continue-confirm-dialog";
-
-const transferDetails = [
-    { label: "You send", value: "Rp15.000" },
-    { label: "Recipient receives", value: "S$1.05 SGD" },
-    { label: "Rate", value: "1 IDR = 0.000070 SGD" },
-    { label: "Transfer fee", value: "Rp33.000" },
-];
-
-const recipientDetails = [
-    { label: "Name", value: "Shelmond Eugene Bimantara" },
-    { label: "Bank", value: "DBS" },
-    { label: "Account", value: "1234567890" },
-];
+import { useTransferStore } from "@/store/transfer-store";
 
 export default function ReviewPage() {
+    const recipient = useTransferStore((state) => state.recipient);
+    const recipientDetails = [
+        { label: "Name", value: recipient?.fullName ?? "—" },
+        { label: "Bank", value: recipient?.bank ?? "—" },
+        { label: "Account", value: recipient?.accountNumber ?? "—" },
+        { label: "Note", value: recipient?.note || "—" },
+    ];
+
+    const service = useTransferStore((state) => state.service);
+    const speed = useTransferStore((state) => state.speed);
+    const destination = useTransferStore((state) => state.destination);
+    const sendAmount = useTransferStore((state) => state.sendAmount);
+    const receiveAmount = useTransferStore((state) => state.receiveAmount);
+
+    const formattedSendAmount = Number(sendAmount).toLocaleString("id-ID");
+    const destinationCurrency = destination?.currency ?? "—";
+
+    const transferDetails = [
+        { label: "Service", value: service },
+        { label: "Speed", value: speed },
+        { label: "You send", value: `Rp${formattedSendAmount}` },
+        { label: "Recipient receives", value: `${receiveAmount} ${destinationCurrency}` },
+    ];
+
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
             <div className="mx-auto max-w-3xl">

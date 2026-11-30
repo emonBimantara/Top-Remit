@@ -11,13 +11,13 @@ import {
     recipientSchema,
     type RecipientFormValues,
 } from "@/lib/schemas/recipient";
-
-
-function onSubmit(values: RecipientFormValues) {
-    console.log(values);
-}
+import { useTransferStore } from "@/store/transfer-store";
+import { useRouter } from "next/navigation";
 
 export default function SendingPage() {
+    const router = useRouter();
+    const setRecipient = useTransferStore((state) => state.setRecipient);
+
     const form = useForm<RecipientFormValues>({
         resolver: zodResolver(recipientSchema),
         defaultValues: {
@@ -29,6 +29,12 @@ export default function SendingPage() {
             note: "",
         },
     });
+
+    function onSubmit(values: RecipientFormValues) {
+        setRecipient(values);
+        router.push("/review");
+        console.log(values);
+    }
 
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">

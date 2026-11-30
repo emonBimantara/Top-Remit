@@ -27,7 +27,7 @@ const countries: Country[] = [
 ];
 
 interface DestinationCountrySelectProps {
-    value: Country;
+    value: Country | null;
     onChange: (country: Country) => void
 }
 
@@ -59,11 +59,16 @@ export default function DestinationCountrySelect({
                         className="flex h-12 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 text-sm hover:bg-slate-50"
                     >
                         <span className="flex items-center gap-2">
-                            <span>{value.flag}</span>
-                            <span>{value.name}</span>
-                            <span className="text-slate-400">
-                                ({value.currency})
-                            </span>
+                            {value ? (
+                                <>
+                                    <span>{value.flag}</span>
+                                    <span>{value.name}</span>
+                                    <span className="text-slate-400">({value.currency})</span>
+                                </>
+                            ) : (
+                                <span className="text-slate-400">Select a country</span>
+                            )}
+
                         </span>
 
                         <ChevronsUpDown className="h-4 w-4 text-slate-400" />
@@ -101,7 +106,7 @@ export default function DestinationCountrySelect({
                                         <Check
                                             className={cn(
                                                 "h-4 w-4",
-                                                value.iso2 === country.iso2
+                                                value?.iso2 === country.iso2
                                                     ? "opacity-100"
                                                     : "opacity-0"
                                             )}
