@@ -5,9 +5,12 @@ import { Input } from "@/components/ui/input";
 import PaymentMethodSelect from "@/components/review/payment-method-select";
 import ContinueConfirmDialog from "@/components/review/continue-confirm-dialog";
 import { useTransferStore } from "@/store/transfer-store";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ReviewPage() {
+    const router = useRouter();
+
     const [validationMessage, setValidationMessage] = useState("");
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const [promoInput, setPromoInput] = useState("");
@@ -16,7 +19,14 @@ export default function ReviewPage() {
     const setPromoCode = useTransferStore((state) => state.setPromoCode);
 
     function handleContinue() {
-        if (!destination || Number(sendAmount) <= 0 || !recipient) {
+        if (
+            !destination ||
+            Number(sendAmount) <= 0 ||
+            !recipient?.bank.trim() ||
+            !recipient.accountNumber.trim() ||
+            !recipient.fullName.trim() ||
+            !recipient.purpose
+        ) {
             setValidationMessage(
                 "Please complete the transfer and recipient details before continuing."
             );
@@ -31,7 +41,6 @@ export default function ReviewPage() {
         const code = promoInput.trim().toUpperCase();
 
         if (code !== "HEMAT10" && code !== "FIRSTFREE") {
-            setPromoCode("");
             setPromoMessage("Invalid promo code.");
             return;
         }
@@ -39,7 +48,6 @@ export default function ReviewPage() {
         setPromoCode(code);
         setPromoMessage(`Promo code ${code} applied.`);
     }
-
 
     const recipient = useTransferStore((state) => state.recipient);
     const recipientDetails = [
@@ -56,6 +64,13 @@ export default function ReviewPage() {
     const receiveAmount = useTransferStore((state) => state.receiveAmount);
     const fee = useTransferStore((state) => state.fee);
     const promoCode = useTransferStore((state) => state.promoCode);
+
+    useEffect(() => {
+        if (!destination || !recipient || Number(sendAmount) <= 0) {
+            router.replace("/calculator");
+        }
+    }, [destination, recipient, sendAmount, router]);
+
 
     const formattedSendAmount = Number(sendAmount).toLocaleString("id-ID");
     const destinationCurrency = destination?.currency ?? "—";
@@ -166,11 +181,16 @@ export default function ReviewPage() {
                             </Button>
                         </div>
                         {promoMessage && (
-                            <p role="status" className="mt-2 text-sm text-emerald-700">
+                            <p
+                                role="status"
+                                className={`mt-2 text-sm ${promoMessage.startsWith("Invalid")
+                                    ? "text-red-600"
+                                    : "text-emerald-700"
+                                    }`}
+                            >
                                 {promoMessage}
                             </p>
                         )}
-
                     </section>
 
                     <PaymentMethodSelect />

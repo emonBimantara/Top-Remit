@@ -49,7 +49,7 @@ export default function ContinueConfirmDialog({
             date: new Date().toLocaleDateString("id-ID"),
         });
 
-        router.push("/success");
+        router.replace("/success");
     };
 
     return (

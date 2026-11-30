@@ -20,6 +20,14 @@ export default function SendingPage() {
     const router = useRouter();
     const setRecipient = useTransferStore((state) => state.setRecipient);
     const recipient = useTransferStore((state) => state.recipient);
+    const destination = useTransferStore((state) => state.destination);
+    const sendAmount = useTransferStore((state) => state.sendAmount);
+
+    useEffect(() => {
+        if (!destination || !Number.isFinite(Number(sendAmount)) || Number(sendAmount) <= 0) {
+            router.replace("/calculator");
+        }
+    }, [destination, sendAmount, router]);
 
     const form = useForm<RecipientFormValues>({
         resolver: zodResolver(recipientSchema),
@@ -41,7 +49,7 @@ export default function SendingPage() {
 
     function onSubmit(values: RecipientFormValues) {
         setRecipient(values);
-        router.push("/review");
+        router.replace("/review");
         console.log(values);
     }
 

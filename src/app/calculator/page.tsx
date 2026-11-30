@@ -109,6 +109,12 @@ export default function CalculatorPage() {
         setFee(getTransferFee(service, value));
     }
 
+    const parsedSendAmount = Number(sendAmount);
+    const isSendAmountValid =
+        sendAmount.trim() !== "" &&
+        Number.isFinite(parsedSendAmount) &&
+        parsedSendAmount > 0;
+
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
             <div className="mx-auto lg:w-[40%]">
@@ -187,7 +193,14 @@ export default function CalculatorPage() {
                         <span>Rp{totalToPay.toLocaleString("id-ID")}</span>
                     </div>
 
-                    <Button asChild className="mt-2 w-full bg-emerald-800 hover:bg-emerald-900 py-5 font-bold text-white">
+                    <Button
+                        asChild
+                        aria-disabled={!destination || !rate || !isSendAmountValid}
+                        className={`mt-2 w-full py-5 font-bold text-white ${!destination || !rate || !isSendAmountValid
+                            ? "pointer-events-none bg-slate-400"
+                            : "bg-emerald-800 hover:bg-emerald-900"
+                            }`}
+                    >
                         <Link href="/sending">
                             Continue
                         </Link>

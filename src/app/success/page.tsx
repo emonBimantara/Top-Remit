@@ -3,8 +3,12 @@
 import ExperienceRating from "@/components/success/experience-rating";
 import { CheckCircle2 } from "lucide-react";
 import { useTransferStore } from "@/store/transfer-store";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SuccessPage() {
+    const router = useRouter();
+
     const recipient = useTransferStore((state) => state.recipient);
     const sendAmount = useTransferStore((state) => state.sendAmount);
     const receiveAmount = useTransferStore((state) => state.receiveAmount);
@@ -13,8 +17,14 @@ export default function SuccessPage() {
     const destination = useTransferStore((state) => state.destination);
     const transactions = useTransferStore((state) => state.transactions);
     const discount = promoCode === "HEMAT10" ? 10000 : promoCode === "FIRSTFREE" ? fee : 0;
-    const totalPaid = Math.max(0, Number(sendAmount) + fee - discount); 
+    const totalPaid = Math.max(0, Number(sendAmount) + fee - discount);
     const latestTransaction = transactions[transactions.length - 1];
+
+    useEffect(() => {
+        if (!latestTransaction) {
+            router.replace("/calculator");
+        }
+    }, [latestTransaction, router]);
 
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
