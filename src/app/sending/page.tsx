@@ -13,10 +13,12 @@ import {
 } from "@/lib/schemas/recipient";
 import { useTransferStore } from "@/store/transfer-store";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function SendingPage() {
     const router = useRouter();
     const setRecipient = useTransferStore((state) => state.setRecipient);
+    const recipient = useTransferStore((state) => state.recipient);
 
     const form = useForm<RecipientFormValues>({
         resolver: zodResolver(recipientSchema),
@@ -29,6 +31,13 @@ export default function SendingPage() {
             note: "",
         },
     });
+
+    useEffect(() => {
+        if (recipient) {
+            form.reset(recipient);
+        }
+    }, [recipient, form]);
+
 
     function onSubmit(values: RecipientFormValues) {
         setRecipient(values);
