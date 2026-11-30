@@ -79,30 +79,30 @@ export default function DestinationCountrySelect({
 
                             <CommandGroup>
                                 {countries.map((country) => (
-                                    <CommandItem
-                                        key={country.iso2}
-                                        value={`${country.name} ${country.currency}`}
-                                        onSelect={() => {
-                                            onChange(country);
-                                            setOpen(false);
-                                        }}
-                                    >
-                                        <span className="mr-2">{country.flag}</span>
-                                        <span className="flex-1">{country.name}</span>
-                                        <span className="mr-2 text-xs text-slate-400">
-                                            {country.currency}
-                                        </span>
+                                        <CommandItem
+                                            key={country.iso2}
+                                            value={`${country.name} ${country.currency}`}
+                                            onSelect={() => {
+                                                onChange(country);
+                                                setOpen(false);
+                                            }}
+                                        >
+                                            <span className="mr-2">{country.flag}</span>
+                                            <span className="flex-1">{country.name}</span>
+                                            <span className="mr-2 text-xs text-slate-400">
+                                                {country.currency}
+                                            </span>
 
-                                        <Check
-                                            className={cn(
-                                                "h-4 w-4",
-                                                value?.iso2 === country.iso2
-                                                    ? "opacity-100"
-                                                    : "opacity-0"
-                                            )}
-                                        />
-                                    </CommandItem>
-                                ))}
+                                            <Check
+                                                className={cn(
+                                                    "h-4 w-4",
+                                                    value?.iso2 === country.iso2
+                                                        ? "opacity-100"
+                                                        : "opacity-0"
+                                                )}
+                                            />
+                                        </CommandItem>
+                                    ))}
                             </CommandGroup>
                         </CommandList>
                     </Command>

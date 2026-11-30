@@ -17,26 +17,28 @@ import {
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const banks = [
-    { name: "DBS Bank" },
-    { name: "OCBC Bank" },
-    { name: "UOB Bank" },
-    { name: "Standard Chartered" },
-    { name: "HSBC Singapore" },
-    { name: "Citibank Singapore" },
-];
-
 interface DestinationBankSelectProps {
     value: string;
     onChange: (bank: string) => void;
 }
-
 
 export default function DestinationBankSelect({
     value,
     onChange,
 }: DestinationBankSelectProps) {
     const [open, setOpen] = useState(false);
+    const banks = [
+        "DBS Bank", 
+        "OCBC Bank", 
+        "UOB Bank", 
+        "Standard Chartered", 
+        "HSBC", 
+        "BCA",
+        "BNI",
+        "BRI",
+        "Mandiri"
+    ];
+
 
     return (
         <div className="w-full">
@@ -76,19 +78,19 @@ export default function DestinationBankSelect({
                             <CommandGroup>
                                 {banks.map((bank) => (
                                     <CommandItem
-                                        key={bank.name}
-                                        value={bank.name}
+                                        key={bank}
+                                        value={bank}
                                         onSelect={() => {
-                                            onChange(bank.name);
+                                            onChange(bank);
                                             setOpen(false);
                                         }}
                                     >
-                                        <span className="flex-1">{bank.name}</span>
+                                        <span className="flex-1">{bank}</span>
 
                                         <Check
                                             className={cn(
                                                 "h-4 w-4",
-                                                value === bank.name
+                                                value === bank
                                                     ? "opacity-100"
                                                     : "opacity-0"
                                             )}

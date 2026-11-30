@@ -39,7 +39,6 @@ export default function SendingPage() {
         }
     }, [recipient, form]);
 
-
     function onSubmit(values: RecipientFormValues) {
         setRecipient(values);
         router.push("/review");
@@ -70,7 +69,6 @@ export default function SendingPage() {
                                     field.onChange(value);
                                     setRecipient({ ...form.getValues(), bank: value });
                                 }}
-
                             />
                         )}
                     />
