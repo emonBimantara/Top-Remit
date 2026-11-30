@@ -1,7 +1,19 @@
+"use client";
+
 import ExperienceRating from "@/components/success/experience-rating";
 import { CheckCircle2 } from "lucide-react";
+import { useTransferStore } from "@/store/transfer-store";
 
 export default function SuccessPage() {
+    const recipient = useTransferStore((state) => state.recipient);
+    const sendAmount = useTransferStore((state) => state.sendAmount);
+    const receiveAmount = useTransferStore((state) => state.receiveAmount);
+    const fee = useTransferStore((state) => state.fee);
+    const promoCode = useTransferStore((state) => state.promoCode);
+    const destination = useTransferStore((state) => state.destination);
+    const discount = promoCode === "HEMAT10" ? 10000 : promoCode === "FIRSTFREE" ? fee : 0;
+    const totalPaid = Math.max(0, Number(sendAmount) + fee - discount);
+
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
             <section className="mx-auto flex max-w-2xl flex-col items-center px-6 pb-16 pt-14 text-center">
@@ -19,7 +31,8 @@ export default function SuccessPage() {
                 </h2>
 
                 <p className="mt-3 text-base text-slate-600">
-                    Your transfer to Shelmond Eugene Bimantara is processing.
+                    Your transfer to {recipient?.fullName ?? "your recipient"}
+                    is processing.
                 </p>
 
                 <div className="mt-9 w-full max-w-xl rounded-[26px] border border-slate-200 bg-white p-7 text-left shadow-sm">
@@ -33,14 +46,14 @@ export default function SuccessPage() {
                     <div className="mt-5 flex items-center justify-between">
                         <span className="text-slate-700">You paid</span>
                         <span className="font-bold text-slate-900">
-                            Rp48.000
+                            Rp{totalPaid.toLocaleString("id-ID")}
                         </span>
                     </div>
 
                     <div className="mt-5 flex items-center justify-between">
                         <span className="text-slate-700">Recipient gets</span>
                         <span className="font-bold text-slate-900">
-                            $1.05 SGD
+                            {Number(receiveAmount).toLocaleString("id-ID")} {destination?.currency ?? ""}
                         </span>
                     </div>
                 </div>
