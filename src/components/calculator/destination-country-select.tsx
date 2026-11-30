@@ -17,7 +17,7 @@ import {
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const countries = [
+const countries : Country[] = [
     { name: "Singapore", iso2: "SG", currency: "SGD", flag: "🇸🇬" },
     { name: "Malaysia", iso2: "MY", currency: "MYR", flag: "🇲🇾" },
     { name: "United States", iso2: "US", currency: "USD", flag: "🇺🇸" },
@@ -26,8 +26,15 @@ const countries = [
     { name: "United Kingdom", iso2: "GB", currency: "GBP", flag: "🇬🇧" },
 ];
 
+interface Country{
+    name: string;
+    iso2: string;
+    currency: string;
+    flag: string;
+}
+
 export default function DestinationCountrySelect() {
-    const [destination, setDestination] = useState(countries[0])
+    const [destination, setDestination] = useState<Country>(countries[0])
     const [open, setOpen] = useState(false)
 
     return (
