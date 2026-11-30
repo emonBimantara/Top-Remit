@@ -9,7 +9,7 @@ export default function Header() {
           href="/calculator"
           className="text-xl font-black tracking-tight text-emerald-700"
         >
-          topRemit
+          Transferly
         </Link>
         <Link
           href="/history"

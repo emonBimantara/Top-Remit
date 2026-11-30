@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Topremit — International Money Transfer',
+  title: 'Transferly — International Money Transfer',
   description: 'Send money internationally',
 };
 
