@@ -17,7 +17,7 @@ import {
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const countries : Country[] = [
+const countries: Country[] = [
     { name: "Singapore", iso2: "SG", currency: "SGD", flag: "🇸🇬" },
     { name: "Malaysia", iso2: "MY", currency: "MYR", flag: "🇲🇾" },
     { name: "United States", iso2: "US", currency: "USD", flag: "🇺🇸" },
@@ -26,15 +26,22 @@ const countries : Country[] = [
     { name: "United Kingdom", iso2: "GB", currency: "GBP", flag: "🇬🇧" },
 ];
 
-interface Country{
+interface DestinationCountrySelectProps {
+    value: Country;
+    onChange: (country: Country) => void
+}
+
+export interface Country {
     name: string;
     iso2: string;
     currency: string;
     flag: string;
 }
 
-export default function DestinationCountrySelect() {
-    const [destination, setDestination] = useState<Country>(countries[0])
+export default function DestinationCountrySelect({
+    value,
+    onChange
+}: DestinationCountrySelectProps) {
     const [open, setOpen] = useState(false)
 
     return (
@@ -52,10 +59,10 @@ export default function DestinationCountrySelect() {
                         className="flex h-12 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 text-sm hover:bg-slate-50"
                     >
                         <span className="flex items-center gap-2">
-                            <span>{destination.flag}</span>
-                            <span>{destination.name}</span>
+                            <span>{value.flag}</span>
+                            <span>{value.name}</span>
                             <span className="text-slate-400">
-                                ({destination.currency})
+                                ({value.currency})
                             </span>
                         </span>
 
@@ -81,7 +88,7 @@ export default function DestinationCountrySelect() {
                                         key={country.iso2}
                                         value={`${country.name} ${country.currency}`}
                                         onSelect={() => {
-                                            setDestination(country);
+                                            onChange(country);
                                             setOpen(false);
                                         }}
                                     >
@@ -94,7 +101,7 @@ export default function DestinationCountrySelect() {
                                         <Check
                                             className={cn(
                                                 "h-4 w-4",
-                                                destination.iso2 === country.iso2
+                                                value.iso2 === country.iso2
                                                     ? "opacity-100"
                                                     : "opacity-0"
                                             )}

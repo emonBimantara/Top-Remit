@@ -1,11 +1,24 @@
+"use client"
+
 import DestinationCountrySelect from "@/components/calculator/destination-country-select";
 import AmountField from "@/components/calculator/amount-field";
 import MethodOption from "@/components/calculator/method-option";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+import { useState } from "react";
+import type { Country } from "@/components/calculator/destination-country-select";
 
 export default function CalculatorPage() {
+    const initialCountry: Country = {
+        name: "Singapore",
+        iso2: "SG",
+        currency: "SGD",
+        flag: "🇸🇬",
+    };
+
+    const [destination, setDestination] = useState<Country>(initialCountry);
+
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
             <div className="mx-auto lg:w-[40%]">
@@ -20,7 +33,10 @@ export default function CalculatorPage() {
                 </div>
 
                 <div className="mt-5 mx-auto flex flex-col gap-3 rounded-xl bg-white p-5 shadow-md">
-                    <DestinationCountrySelect />
+                    <DestinationCountrySelect
+                        value={destination}
+                        onChange={setDestination}
+                    />
 
                     <AmountField
                         label="YOU SEND"
@@ -29,7 +45,7 @@ export default function CalculatorPage() {
 
                     <AmountField
                         label="RECIPIENT RECEIVES"
-                        currency="SGD"
+                        currency={destination.currency}
                     />
 
                     <p className=" rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
