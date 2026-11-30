@@ -11,8 +11,10 @@ export default function SuccessPage() {
     const fee = useTransferStore((state) => state.fee);
     const promoCode = useTransferStore((state) => state.promoCode);
     const destination = useTransferStore((state) => state.destination);
+    const transactions = useTransferStore((state) => state.transactions);
     const discount = promoCode === "HEMAT10" ? 10000 : promoCode === "FIRSTFREE" ? fee : 0;
-    const totalPaid = Math.max(0, Number(sendAmount) + fee - discount);
+    const totalPaid = Math.max(0, Number(sendAmount) + fee - discount); 
+    const latestTransaction = transactions[transactions.length - 1];
 
     return (
         <main className="min-h-screen bg-[#f7f7f0] px-4 py-10 text-slate-900">
@@ -39,7 +41,7 @@ export default function SuccessPage() {
                     <div className="flex items-center justify-between gap-4">
                         <span className="text-slate-700">Reference</span>
                         <span className="font-bold text-slate-900">
-                            TRX-1795972172920
+                            {latestTransaction?.reference ?? "—"}
                         </span>
                     </div>
 
