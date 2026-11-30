@@ -1,45 +1,86 @@
+"use client";
+
+import { useState } from "react";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+    Command,
+    CommandEmpty,
+    CommandGroup,
+    CommandInput,
+    CommandItem,
+    CommandList,
+} from "@/components/ui/command";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useTransferStore } from "@/store/transfer-store";
 
-const paymentMethods = [
-    { name: "BNI" },
-    { name: "BCA" },
-    { name: "BRI" },
-    { name: "Mandiri" },
-];
+const paymentMethods = ["BNI", "BCA", "BRI", "Mandiri"];
 
 export default function PaymentMethodSelect() {
+    const [open, setOpen] = useState(false);
     const paymentMethod = useTransferStore((state) => state.paymentMethod);
     const setPaymentMethod = useTransferStore((state) => state.setPaymentMethod);
 
     return (
         <div className="w-full">
-            <label className="mb-3 block text-base font-bold">
+            <label className="mb-3 block text-sm font-bold">
                 Pay from
             </label>
 
-            <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                <SelectTrigger className="!h-14 w-full border-slate-200 bg-white text-base shadow-none transition-colors hover:border-slate-300 focus:ring-2 focus:ring-emerald-200 focus:ring-offset-0">
-                    <SelectValue placeholder="Select payment method" />
-                </SelectTrigger>
+            <Popover open={open} onOpenChange={setOpen}>
+                <PopoverTrigger asChild>
+                    <button
+                        type="button"
+                        role="combobox"
+                        aria-expanded={open}
+                        className="flex h-12 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 text-sm hover:bg-slate-50"
+                    >
+                        <span>{paymentMethod || "Select a bank"}</span>
+                        <ChevronsUpDown className="h-4 w-4 text-slate-400" />
+                    </button>
+                </PopoverTrigger>
 
-                <SelectContent className="bg-white">
-                    {paymentMethods.map((method) => (
-                        <SelectItem
-                            key={method.name}
-                            value={method.name}
-                        >
-                            {method.name}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
+                <PopoverContent
+                    align="start"
+                    side="bottom"
+                    sideOffset={4}
+                    avoidCollisions={false}
+                    className="w-[var(--radix-popover-trigger-width)] border border-slate-200 bg-white p-0 shadow-lg"
+                >
+                    <Command>
+                        <CommandInput placeholder="Search bank..." />
+                        <CommandList>
+                            <CommandEmpty>No bank found</CommandEmpty>
+                            <CommandGroup>
+                                {paymentMethods.map((method) => (
+                                    <CommandItem
+                                        key={method}
+                                        value={method}
+                                        onSelect={() => {
+                                            setPaymentMethod(method);
+                                            setOpen(false);
+                                        }}
+                                    >
+                                        <span className="flex-1">{method}</span>
+                                        <Check
+                                            className={cn(
+                                                "h-4 w-4",
+                                                paymentMethod === method
+                                                    ? "opacity-100"
+                                                    : "opacity-0"
+                                            )}
+                                        />
+                                    </CommandItem>
+                                ))}
+                            </CommandGroup>
+                        </CommandList>
+                    </Command>
+                </PopoverContent>
+            </Popover>
         </div>
     );
 }
