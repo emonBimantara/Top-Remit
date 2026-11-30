@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Country } from "@/types/country";
 import type { RecipientFormValues } from "@/lib/schemas/recipient";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface TransferRecord {
     reference: string;
@@ -36,27 +37,36 @@ interface TransferStore {
     setPaymentMethod: (paymentMethod: string) => void;
 }
 
-export const useTransferStore = create<TransferStore>((set) => ({
-    destination: null,
-    sendAmount: "",
-    receiveAmount: "",
-    recipient: null,
-    service: "Bank Transfer",
-    speed: "Regular",
-    fee: 33000,
-    promoCode: "",
-    transactions: [],
-    paymentMethod: "BNI",
-    setDestination: (destination) => set({ destination }),
-    setSendAmount: (sendAmount) => set({ sendAmount }),
-    setReceiveAmount: (receiveAmount) => set({ receiveAmount }),
-    setRecipient: (recipient) => set({ recipient }),
-    setService: (service) => set({ service }),
-    setSpeed: (speed) => set({ speed }),
-    setFee: (fee) => set({ fee }),
-    setPromoCode: (promoCode) => set({ promoCode }),
-    addTransaction: (transaction) => set((state) => ({
-        transactions: [...state.transactions, transaction],
-    })),
-    setPaymentMethod: (paymentMethod) => set({ paymentMethod }),
-}));
+export const useTransferStore = create<TransferStore>()(
+    persist(
+        (set) => ({
+            destination: null,
+            sendAmount: "",
+            receiveAmount: "",
+            recipient: null,
+            service: "Bank Transfer",
+            speed: "Regular",
+            fee: 33000,
+            promoCode: "",
+            transactions: [],
+            paymentMethod: "BNI",
+            setDestination: (destination) => set({ destination }),
+            setSendAmount: (sendAmount) => set({ sendAmount }),
+            setReceiveAmount: (receiveAmount) => set({ receiveAmount }),
+            setRecipient: (recipient) => set({ recipient }),
+            setService: (service) => set({ service }),
+            setSpeed: (speed) => set({ speed }),
+            setFee: (fee) => set({ fee }),
+            setPromoCode: (promoCode) => set({ promoCode }),
+            addTransaction: (transaction) => set((state) => ({
+                transactions: [...state.transactions, transaction],
+            })),
+            setPaymentMethod: (paymentMethod) => set({ paymentMethod }),
+        }),
+        {
+            name: "top-remit-transactions",
+            storage: createJSONStorage(() => localStorage),
+            partialize: (state) => ({ transactions: state.transactions }),
+        }
+    )
+);
