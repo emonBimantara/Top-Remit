@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A remittance web app prototype for calculating and reviewing international transfers.
 
-## Getting Started
+## Requirements
 
-First, run the development server:
+- Node.js
+- npm
+
+## Install and Run
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To create and run a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+I chose Next.js App Router, Tailwind CSS, Radix UI, and Zod because I already had experience with these tools from previous web development work. Using a familiar stack helped me focus on implementing the requested features and managing development time effectively, rather than learning a completely new framework like TanStack Start during the task.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The project also uses React Hook Form for form handling, Zustand for sharing transfer state across pages, and TanStack Query for fetching country and exchange-rate data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisions Made Where the Task Was Unclear
 
-## Deploy on Vercel
+The task allowed mock bank data but did not specify a complete list of banks for every destination country. Since creating country-specific mock bank data would require additional time, I chose a small set of familiar banks and made the same options available across all destination countries.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## What I Would Improve with More Time
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Code Maintainability:** Refactor some components and simplify complex sections to improve readability and make the codebase easier to maintain.
+- **Internationalization (i18n):** Add support for two languages to make the application accessible to a wider range of users.
