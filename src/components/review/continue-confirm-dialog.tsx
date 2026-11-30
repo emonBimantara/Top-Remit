@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -12,7 +11,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { useTransferStore } from "@/store/transfer-store";
 
 interface ContinueConfirmDialogProps {
     open: boolean;
@@ -24,8 +23,32 @@ export default function ContinueConfirmDialog({
     onOpenChange,
 }: ContinueConfirmDialogProps) {
     const router = useRouter();
+    const addTransaction = useTransferStore((state) => state.addTransaction);
+    const recipient = useTransferStore((state) => state.recipient);
+    const destination = useTransferStore((state) => state.destination);
+    const sendAmount = useTransferStore((state) => state.sendAmount);
+    const fee = useTransferStore((state) => state.fee);
+    const promoCode = useTransferStore((state) => state.promoCode);
+    const paymentMethod = useTransferStore((state) => state.paymentMethod);
 
     const handleConfirm = () => {
+        const discount =
+            promoCode === "HEMAT10" ? 10000 : promoCode === "FIRSTFREE" ? fee : 0;
+        const paid = Math.max(0, Number(sendAmount) + fee - discount);
+
+        if (!recipient || !destination) return;
+
+        addTransaction({
+            reference: `TRX-${Date.now()}`,
+            recipient: recipient.fullName,
+            destination: destination.name,
+            destinationBank: recipient.bank,
+            payFrom: paymentMethod,
+            paid,
+            status: "Processing",
+            date: new Date().toLocaleDateString("id-ID"),
+        });
+
         router.push("/success");
     };
 

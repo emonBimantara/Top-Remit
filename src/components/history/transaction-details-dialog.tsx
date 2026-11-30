@@ -16,15 +16,19 @@ interface TransactionDetailsDialogProps {
     reference: string;
     recipient: string;
     destination: string;
+    payFrom: string;
     paid: string;
     status: "Processing" | "Completed" | "Failed";
     date: string;
+    destinationBank: string;
 }
 
 export default function TransactionDetailsDialog({
     reference,
     recipient,
     destination,
+    destinationBank,
+    payFrom,
     paid,
     status,
     date,
@@ -35,6 +39,8 @@ export default function TransactionDetailsDialog({
         { label: "Destination", value: destination },
         { label: "Paid", value: paid },
         { label: "Status", value: status },
+        { label: "Pay from", value: payFrom },
+        { label: "Destination bank", value: destinationBank },
     ];
 
     return (
