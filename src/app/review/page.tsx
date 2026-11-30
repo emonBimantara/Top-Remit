@@ -5,8 +5,24 @@ import { Input } from "@/components/ui/input";
 import PaymentMethodSelect from "@/components/review/payment-method-select";
 import ContinueConfirmDialog from "@/components/review/continue-confirm-dialog";
 import { useTransferStore } from "@/store/transfer-store";
+import { useState } from "react";
 
 export default function ReviewPage() {
+    const [validationMessage, setValidationMessage] = useState("");
+    const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+
+    function handleContinue() {
+        if (!destination || Number(sendAmount) <= 0 || !recipient) {
+            setValidationMessage(
+                "Please complete the transfer and recipient details before continuing."
+            );
+            return;
+        }
+
+        setValidationMessage("");
+        setIsConfirmOpen(true);
+    }
+
     const recipient = useTransferStore((state) => state.recipient);
     const recipientDetails = [
         { label: "Name", value: recipient?.fullName ?? "—" },
@@ -20,15 +36,21 @@ export default function ReviewPage() {
     const destination = useTransferStore((state) => state.destination);
     const sendAmount = useTransferStore((state) => state.sendAmount);
     const receiveAmount = useTransferStore((state) => state.receiveAmount);
+    const fee = useTransferStore((state) => state.fee);
 
     const formattedSendAmount = Number(sendAmount).toLocaleString("id-ID");
     const destinationCurrency = destination?.currency ?? "—";
+    const formattedFee = fee.toLocaleString("id-ID");
+    const totalToPay = (Number(sendAmount) || 0) + fee;
+    const formattedTotalToPay = totalToPay.toLocaleString("id-ID");
 
     const transferDetails = [
         { label: "Service", value: service },
         { label: "Speed", value: speed },
         { label: "You send", value: `Rp${formattedSendAmount}` },
         { label: "Recipient receives", value: `${receiveAmount} ${destinationCurrency}` },
+        { label: "Transfer fee", value: `Rp${formattedFee}` },
+        { label: "Total to pay", value: `Rp${formattedTotalToPay}` },
     ];
 
     return (
@@ -119,10 +141,28 @@ export default function ReviewPage() {
 
                     <div className="flex items-center justify-between gap-4 text-xl font-black">
                         <span>Total to pay</span>
-                        <span>Rp48.000</span>
+                        <span>Rp{formattedTotalToPay}</span>
                     </div>
 
-                    <ContinueConfirmDialog />
+                    {validationMessage && (
+                        <p role="alert" className="text-sm text-red-600">
+                            {validationMessage}
+                        </p>
+                    )}
+
+                    <Button
+                        type="button"
+                        onClick={handleContinue}
+                        className="!h-11 !w-full !cursor-pointer !bg-emerald-800 !font-bold !text-white hover:!bg-emerald-900"
+                    >
+                        Continue
+                    </Button>
+
+                    <ContinueConfirmDialog
+                        open={isConfirmOpen}
+                        onOpenChange={setIsConfirmOpen}
+                    />
+
                 </div>
             </div>
         </main>

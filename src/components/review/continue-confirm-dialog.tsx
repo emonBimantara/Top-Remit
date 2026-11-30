@@ -2,7 +2,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-
 import {
     AlertDialog,
     AlertDialogAction,
@@ -11,13 +10,19 @@ import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
+    AlertDialogTitle
 } from "@/components/ui/alert-dialog";
-
 import { Button } from "@/components/ui/button";
 
-export default function ContinueConfirmDialog() {
+interface ContinueConfirmDialogProps {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}
+
+export default function ContinueConfirmDialog({
+    open,
+    onOpenChange,
+}: ContinueConfirmDialogProps) {
     const router = useRouter();
 
     const handleConfirm = () => {
@@ -25,16 +30,7 @@ export default function ContinueConfirmDialog() {
     };
 
     return (
-        <AlertDialog>
-            <AlertDialogTrigger asChild>
-                <Button
-                    type="button"
-                    className="!h-11 !w-full !cursor-pointer !bg-emerald-800 !font-bold !text-white hover:!bg-emerald-900"
-                >
-                    Continue
-                </Button>
-            </AlertDialogTrigger>
-
+        <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent className="rounded-2xl">
                 <AlertDialogHeader>
                     <AlertDialogTitle>
