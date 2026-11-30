@@ -10,6 +10,10 @@ import { useState } from "react";
 export default function ReviewPage() {
     const [validationMessage, setValidationMessage] = useState("");
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+    const [promoInput, setPromoInput] = useState("");
+    const [promoMessage, setPromoMessage] = useState("");
+
+    const setPromoCode = useTransferStore((state) => state.setPromoCode);
 
     function handleContinue() {
         if (!destination || Number(sendAmount) <= 0 || !recipient) {
@@ -22,6 +26,20 @@ export default function ReviewPage() {
         setValidationMessage("");
         setIsConfirmOpen(true);
     }
+
+    function handleApplyPromo() {
+        const code = promoInput.trim().toUpperCase();
+
+        if (code !== "HEMAT10" && code !== "FIRSTFREE") {
+            setPromoCode("");
+            setPromoMessage("Invalid promo code.");
+            return;
+        }
+
+        setPromoCode(code);
+        setPromoMessage(`Promo code ${code} applied.`);
+    }
+
 
     const recipient = useTransferStore((state) => state.recipient);
     const recipientDetails = [
@@ -37,11 +55,19 @@ export default function ReviewPage() {
     const sendAmount = useTransferStore((state) => state.sendAmount);
     const receiveAmount = useTransferStore((state) => state.receiveAmount);
     const fee = useTransferStore((state) => state.fee);
+    const promoCode = useTransferStore((state) => state.promoCode);
 
     const formattedSendAmount = Number(sendAmount).toLocaleString("id-ID");
     const destinationCurrency = destination?.currency ?? "—";
     const formattedFee = fee.toLocaleString("id-ID");
-    const totalToPay = (Number(sendAmount) || 0) + fee;
+    const discount =
+        promoCode === "HEMAT10"
+            ? 10000
+            : promoCode === "FIRSTFREE"
+                ? fee
+                : 0;
+
+    const totalToPay = Math.max(0, Number(sendAmount) + fee - discount);
     const formattedTotalToPay = totalToPay.toLocaleString("id-ID");
 
     const transferDetails = [
@@ -51,6 +77,9 @@ export default function ReviewPage() {
         { label: "Recipient receives", value: `${receiveAmount} ${destinationCurrency}` },
         { label: "Transfer fee", value: `Rp${formattedFee}` },
         { label: "Total to pay", value: `Rp${formattedTotalToPay}` },
+        ...(discount > 0
+            ? [{ label: "Discount", value: `−Rp${discount.toLocaleString("id-ID")}` }]
+            : []),
     ];
 
     return (
@@ -123,16 +152,25 @@ export default function ReviewPage() {
                                 type="text"
                                 placeholder="HEMAT10 or FIRSTFREE"
                                 className="h-14 min-w-0 border-slate-200 text-base shadow-none transition-colors hover:border-slate-300 focus-visible:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-0"
+                                value={promoInput}
+                                onChange={(event) => setPromoInput(event.target.value)}
                             />
 
                             <Button
                                 type="button"
                                 variant="default"
                                 className="h-14 rounded-xl bg-emerald-800 px-5 font-semibold text-white shadow-none hover:bg-emerald-700 cursor-pointer"
+                                onClick={handleApplyPromo}
                             >
                                 Apply
                             </Button>
                         </div>
+                        {promoMessage && (
+                            <p role="status" className="mt-2 text-sm text-emerald-700">
+                                {promoMessage}
+                            </p>
+                        )}
+
                     </section>
 
                     <PaymentMethodSelect />
